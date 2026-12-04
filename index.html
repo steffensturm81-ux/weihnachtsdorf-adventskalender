@@ -343,7 +343,7 @@
       document.getElementById('msg').textContent = unlocked
         ? surprises[day - 1]
         : 'Dieses Türchen öffnet sich am ' + day + '. Dezember.';
-      if (unlocked) {
+      if (unlocked && !preview) {
         opened.add(day);
         try { localStorage.setItem(storageKey(day), '1'); } catch {}
         refresh();
